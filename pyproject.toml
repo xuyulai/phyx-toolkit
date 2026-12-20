@@ -1,0 +1,32 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "phyx-shielding-toolkit"
+version = "0.1.0"
+description = "Server-backed radiation shielding scheme calculator, lead-equivalent predictor, and cost analyzer based on Phy-X/PSD attenuation data."
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+dependencies = [
+    "fastapi>=0.110",
+    "uvicorn[standard]>=0.27",
+    "openpyxl>=3.1",
+    "numpy>=1.24",
+    "python-multipart>=0.0.9",
+    "cryptography>=42.0",
+    "pydantic>=2.0",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=7.0"]
+
+[project.scripts]
+phyx-shield = "phyx_shield.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+"phyx_shield" = ["locales/*.json", "server/static/*"]
